@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="description" content="Enterprise Stock Market Dashboard - Real-time trading insights">
+	<title>StockPro Enterprise | Real-Time Market Dashboard</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<div class="login-screen" id="loginScreen">
+		<div class="login-card">
+			<div class="login-header">
+				<div class="login-icon">📈</div>
+				<h1>StockPro Enterprise</h1>
+				<p>Professional Market Analytics</p>
+			</div>
+			<form id="loginForm">
+				<div class="form-group">
+					<label>Username</label>
+					<input type="text" id="loginUsername" required placeholder="Enter username">
+				</div>
+				<div class="form-group">
+					<label>Password</label>
+					<input type="password" id="loginPassword" required placeholder="Enter password">
+				</div>
+				<button type="submit" class="btn btn-primary" style="width: 100%;">
+					<span>Login</span>
+					<div class="ripple"></div>
+				</button>
+				<div class="login-hint">
+					<small>Demo: trader / trade123</small>
+				</div>
+			</form>
+		</div>
+	</div>
+
+	<div class="app-container" id="appContainer" style="display: none;">
+		<header class="app-header">
+			<div class="brand">
+				<span class="logo">📈 StockPro</span>
+				<span class="market-status" data-market-status>Market Closed</span>
+			</div>
+			<div class="search" data-search>
+				<input type="search" placeholder="Search ticker (Ctrl+K)" data-search-input aria-label="Search stocks">
+				<div class="search-suggestions" data-suggestions></div>
+			</div>
+			<div class="header-actions">
+				<div class="theme-selector">
+					<button class="theme-btn" data-theme="light" aria-label="Light theme">☀️</button>
+					<button class="theme-btn" data-theme="auto" aria-label="Auto theme">🌗</button>
+					<button class="theme-btn active" data-theme="dark" aria-label="Dark theme">🌙</button>
+				</div>
+				<button class="btn ghost" type="button" data-refresh>Refresh</button>
+				<span class="updated" data-updated>Updated --:--</span>
+				<button class="logout-btn" id="logoutBtn" aria-label="Logout">🚪</button>
+			</div>
+		</header>
+
+		<section class="ticker" data-ticker>
+			<div class="ticker-track" data-ticker-track></div>
+		</section>
+
+		<main class="dashboard">
+			<section class="overview" data-reveal>
+				<div class="overview-card" data-index="SPY">
+					<div>
+						<h3>S&P 500</h3>
+						<p data-index-price>--</p>
+						<span data-index-change>--</span>
+					</div>
+					<canvas data-index-sparkline height="40"></canvas>
+				</div>
+				<div class="overview-card" data-index="QQQ">
+					<div>
+						<h3>NASDAQ</h3>
+						<p data-index-price>--</p>
+						<span data-index-change>--</span>
+					</div>
+					<canvas data-index-sparkline height="40"></canvas>
+				</div>
+				<div class="overview-card" data-index="DIA">
+					<div>
+						<h3>Dow Jones</h3>
+						<p data-index-price>--</p>
+						<span data-index-change>--</span>
+					</div>
+					<canvas data-index-sparkline height="40"></canvas>
+				</div>
+				<div class="overview-card" data-index="NIFTYBEES.NS">
+					<div>
+						<h3>NIFTY 50</h3>
+						<p data-index-price>--</p>
+						<span data-index-change>--</span>
+					</div>
+					<canvas data-index-sparkline height="40"></canvas>
+				</div>
+			</section>
+
+			<section class="table-card" data-reveal>
+				<div class="table-toolbar">
+					<div class="tabs">
+						<button class="tab active" type="button" data-tab="all">All Stocks</button>
+						<button class="tab" type="button" data-tab="watchlist">Watchlist</button>
+					</div>
+					<div class="sorters">
+						<button type="button" data-sort="price">Sort Price</button>
+						<button type="button" data-sort="change">Sort Change %</button>
+						<button type="button" data-sort="marketCap">Sort Market Cap</button>
+					</div>
+				</div>
+				<div class="table-wrapper">
+					<table>
+						<thead>
+							<tr>
+								<th>Symbol</th>
+								<th>Company</th>
+								<th>Price</th>
+								<th>Change</th>
+								<th>Change %</th>
+								<th>Volume</th>
+								<th>Market Cap</th>
+								<th>Watch</th>
+							</tr>
+						</thead>
+						<tbody data-table-body>
+							<tr class="skeleton-row">
+								<td><div class="skeleton"></div></td>
+								<td><div class="skeleton"></div></td>
+								<td><div class="skeleton"></div></td>
+								<td><div class="skeleton"></div></td>
+								<td><div class="skeleton"></div></td>
+								<td><div class="skeleton"></div></td>
+								<td><div class="skeleton"></div></td>
+								<td><div class="skeleton"></div></td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+			</section>
+		</main>
+
+		<div class="loading" data-loading>
+			<div class="spinner"></div>
+			<p>Loading live prices...</p>
+		</div>
+
+		<div class="modal" data-modal>
+			<div class="modal-content">
+				<button class="modal-close" type="button" data-modal-close aria-label="Close">×</button>
+				<div class="modal-header">
+					<div>
+						<h3 data-modal-title>Stock</h3>
+						<p data-modal-price>--</p>
+					</div>
+					<button class="btn ghost" type="button" data-modal-watch>Watch</button>
+				</div>
+				<div class="timeframes">
+					<button type="button" data-range="1D">1D</button>
+					<button type="button" data-range="1W">1W</button>
+					<button type="button" data-range="1M">1M</button>
+					<button type="button" data-range="1Y">1Y</button>
+				</div>
+				<canvas id="stockChart" height="140"></canvas>
+				<div class="modal-metrics" data-modal-metrics></div>
+			</div>
+		</div>
+
+		<button class="scroll-top" type="button" data-scroll-top aria-label="Scroll to top">↑</button>
+
+		<div class="toast" id="toast"></div>
+
+		<div class="shortcuts-help" id="shortcutsHelp">
+			<h3>Keyboard Shortcuts</h3>
+			<ul>
+				<li><kbd>Ctrl</kbd> + <kbd>K</kbd> Search</li>
+				<li><kbd>R</kbd> Refresh data</li>
+				<li><kbd>Esc</kbd> Close modal</li>
+				<li><kbd>?</kbd> Show shortcuts</li>
+			</ul>
+		</div>
+	</div>
+
+	<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+	<script src="script.js"></script>
+</body>
+</html>
